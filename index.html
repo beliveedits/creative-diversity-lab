@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Creative Diversity Lab</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="home">Creative Diversity Lab</span><span class="tag">Runs in this tab. Nothing is uploaded.</span></div></header>
+<main id="main" class="wrap">
+  <section class="intro">
+    <h1>Check your ad batch before you launch it.</h1>
+    <p>Drop in the ad videos and images you plan to run. The Lab finds the near-duplicates, estimates how varied the batch really is, shows which angles and audiences you have not tried, and writes a plan for the next batch.</p>
+    <p class="priv">Everything runs inside this tab. Your files are not uploaded, stored or sent anywhere, and the page is blocked from making network requests.</p>
+  </section>
+
+  <section class="drop" id="drop" aria-label="Add creatives">
+    <h2>Drop 3 to 60 ad videos or images</h2>
+    <p>MP4, MOV, WebM, JPG, PNG or WebP that your browser can play. Name each file like its ad if you want to match spend later.</p>
+    <div class="row">
+      <button class="btn solid" id="pick" type="button">Choose files</button>
+      <button class="btn" id="sample" type="button">Try a sample set</button>
+      <button class="btn" id="clear" type="button" hidden>Start over</button>
+    </div>
+    <input id="file" type="file" multiple accept="video/*,image/*" tabindex="-1" aria-label="Choose ad videos or images">
+  </section>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="bar" id="barwrap" hidden><i id="bar"></i></div>
+
+  <div id="results" hidden>
+    <section class="sec">
+      <h2>Batch summary</h2>
+      <div id="summary"></div>
+      <div class="ctl">
+        <label for="sens">How alike counts as the same concept</label>
+        <input id="sens" type="range" min="55" max="90" value="72">
+        <output id="sensOut" for="sens">0.72</output>
+        <label for="target">Distinct concepts you want</label>
+        <input id="target" type="number" min="3" max="20" value="8">
+      </div>
+      <p class="note">Slide right to be stricter (only near-identical ads group together) or left to be looser. Eight concepts is a common practitioner rule of thumb, not a Meta rule, so set the number that fits your budget.</p>
+    </section>
+
+    <section class="sec">
+      <h2>Contact sheet</h2>
+      <p class="lede">A red ring marks creatives the Lab reads as one idea. Unringed creatives each stand on their own.</p>
+      <div class="sheet" id="sheet"></div>
+      <h3>Likeness grid</h3>
+      <p class="note">Each cell is how alike two creatives look, from 0 to 100. Darker red means closer to a duplicate.</p>
+      <div class="heat" id="heat"></div>
+    </section>
+
+    <section class="sec">
+      <h2>Where the estimate comes from</h2>
+      <div class="dims" id="dims"></div>
+    </section>
+
+    <section class="sec">
+      <h2>What to change</h2>
+      <ul class="recs" id="recs"></ul>
+    </section>
+
+    <section class="sec">
+      <h2>Angles and audiences</h2>
+      <p class="lede">Pixels cannot tell a testimonial from a demo, so tag each creative yourself. The grid below shows the combinations nobody has made yet.</p>
+      <div class="tw"><table id="tagtable"></table></div>
+      <h3>Coverage grid</h3>
+      <p class="note">A gap is a prompt, not a rule. Skip the ones that do not fit your offer.</p>
+      <div class="tw"><table class="mx" id="matrix"></table></div>
+    </section>
+
+    <section class="sec">
+      <h2>Spend check (optional)</h2>
+      <p class="lede">Already running ads? Export the Ads tab from Ads Manager as CSV with the Ad name and Amount spent columns. The file is read in this tab and never uploaded.</p>
+      <div class="csvdrop"><label for="csvFile"><b>Ads Manager CSV</b></label><input id="csvFile" type="file" accept=".csv,text/csv"></div>
+      <div id="csvOut"></div>
+    </section>
+
+    <section class="sec plan">
+      <h2>Next batch plan</h2>
+      <pre id="plan"></pre>
+      <div class="export">
+        <button class="btn solid" id="copyPlan" type="button">Copy plan</button>
+        <button class="btn" id="copySummary" type="button">Copy full summary</button>
+        <button class="btn" id="dlCsv" type="button">Download creatives CSV</button>
+        <button class="btn" id="printBtn" type="button">Print or save as PDF</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap"><p>MIT licence. Not affiliated with Meta.</p></div></footer>
+<script src="app.js"></script>
+</body></html>
